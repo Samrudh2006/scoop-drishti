@@ -1,0 +1,47 @@
+name: validate
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  install-on-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+          Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+
+      - name: Show what the Drishti installer carries
+        shell: pwsh
+        run: |
+          scoop install innounp
+          $manifest = Get-Content bucket/drishti.json -Raw | ConvertFrom-Json
+          $url = $manifest.architecture.'64bit'.url
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\setup.exe"
+          innounp -v "$env:RUNNER_TEMP\setup.exe" | Select-Object -First 40
+
+      - name: Install it the way a stranger does
+        shell: pwsh
+        run: |
+          scoop bucket add drishti https://github.com/Samrudh2006/scoop-drishti
+          scoop install drishti
+
+      - name: Check what landed
+        shell: pwsh
+        run: |
+          $dir = "$env:USERPROFILE\scoop\apps\drishti\current"
+          Get-ChildItem $dir | Select-Object Name, Length
+          if (-not (Test-Path "$dir\drishti-client.exe")) { throw "drishti-client.exe is not in $dir" }
+          if (-not (Test-Path "$dir\drishti\drishti.exe")) { throw "drishti\drishti.exe is not in $dir" }
+          $shim = scoop which drishti
+          if (-not $shim) { throw "scoop which drishti returned nothing" }
+          Write-Host "shim: $shim"
+          $shortcut = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Scoop Apps\Drishti.lnk"
+          if (-not (Test-Path $shortcut)) { throw "no Start menu shortcut at $shortcut" }
+          Write-Host "shortcut: $shortcut"
+          Write-Host "installed version: $((Get-Content bucket/drishti.json -Raw | ConvertFrom-Json).version)"
