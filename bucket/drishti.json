@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+    "version": "0.1.4",
+    "description": "Voice and screen agent that reads the screen as a list of named controls, then clicks or types what you asked.",
+    "homepage": "https://samrudh2006.github.io/drishti/",
+    "license": "MIT",
+    "notes": [
+        "Drishti is not code-signed, so the first start shows \"Windows protected your PC\": choose More info, then Run anyway.",
+        "It cannot act until it has a model: set OPENROUTER_API_KEY before starting it, or point it at a local model.",
+        "Telugu speech is recognised on this machine. The weights for a language (186 MB) download once, hash-checked, the first time you use it.",
+        "This is the installer unpacked, not run: nothing is added to Apps and Features, and 'scoop uninstall drishti' removes all of it."
+    ],
+    "innosetup": true,
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Samrudh2006/drishti/releases/download/v0.1.4/Drishti-0.1.4-setup.exe",
+            "hash": "0f537861e77f7d3d8b4d54509ea8dc9d4463758869de226d641fbfe7e8a7b514",
+            "bin": [
+                [
+                    "drishti-client.exe",
+                    "drishti"
+                ]
+            ],
+            "shortcuts": [
+                [
+                    "drishti-client.exe",
+                    "Drishti"
+                ]
+            ]
+        }
+    },
+    "checkver": {
+        "github": "https://github.com/Samrudh2006/drishti"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Samrudh2006/drishti/releases/download/v$version/Drishti-$version-setup.exe",
+                "hash": {
+                    "url": "https://github.com/Samrudh2006/drishti/releases/download/v$version/Drishti-$version-setup.exe.sha256",
+                    "regex": "([a-fA-F0-9]{64})"
+                }
+            }
+        }
+    }
+}
