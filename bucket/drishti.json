@@ -1,6 +1,6 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "0.1.8",
+    "version": "0.1.9",
     "description": "Voice and screen agent that reads the screen as a list of named controls, then clicks or types what you asked.",
     "homepage": "https://samrudh2006.github.io/drishti/",
     "license": "MIT",
@@ -13,8 +13,8 @@
     "innosetup": true,
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Samrudh2006/drishti/releases/download/v0.1.8/Drishti-0.1.8-setup.exe",
-            "hash": "8e0fc6381d29e3de1a06fdd9ff79503c09dcadd4d684895befcbf9a2ef039743",
+            "url": "https://github.com/Samrudh2006/drishti/releases/download/v0.1.9/Drishti-0.1.9-setup.exe",
+            "hash": "521a73f9a541f4950ac845b7e86f17ac4c0aaf38818d4f9500bb93e10719f199",
             "bin": [
                 [
                     "drishti-client.exe",
